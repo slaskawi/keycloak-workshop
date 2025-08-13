@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f4ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="450" fill="url(#gT)"/>
+  <rect x="30" y="30" width="740" height="390" rx="18" ry="18" fill="#eef2ff" stroke="#d7defa" stroke-width="3"/>
+  <text x="400" y="215" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#223">
+    Hello Keycloak-N
+  </text>
+  <text x="770" y="430" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#667">
+    © 2025 Keycloak Workshop
+  </text>
+</svg>

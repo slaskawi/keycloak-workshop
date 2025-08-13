@@ -1,0 +1,5 @@
+= Hello Keycloak-1
+
+This is the Keycloak Workshop skeleton using reveal.js and Asciidoctor.js.
+
+image::slides/images/hello-keycloak-1.svg[width=60%,alt="Hello Keycloak-1"]

@@ -1,0 +1,5 @@
+= Hello Keycloak-2
+
+Enjoy building modern identity solutions with Keycloak!
+
+image::slides/images/hello-keycloak-2.svg[width=60%,alt="Hello Keycloak-2"]

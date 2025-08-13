@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keycloak Workshop</title>
+  <!-- Reveal.js core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  <!-- Reveal.js Theme: white -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/moon.css" id="theme" />
+  <style>
+    /* Minor tweak for better readability */
+    .reveal section h1, .reveal section h2, .reveal section h3 { color: #222; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides" id="slides-root">
+      <!-- Slides will be injected here after converting AsciiDoc files -->
+      <section>
+        <h1>Keycloak Workshop</h1>
+        <p>Loading slides...</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Asciidoctor.js to render AsciiDoc in the browser -->
+  <script src="https://cdn.jsdelivr.net/npm/@asciidoctor/core@2/dist/browser/asciidoctor.min.js"></script>
+
+  <!-- Reveal.js core JS -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+
+  <script>
+    // Initialize Reveal first with basic options and white theme
+    const deck = new Reveal({
+      hash: true,
+      slideNumber: true,
+      transition: 'fade'
+    });
+
+    // Function to load and render .adoc slides
+    async function loadAsciiDocSlides() {
+      const slidesRoot = document.getElementById('slides-root');
+      // Clear placeholder content
+      slidesRoot.innerHTML = '';
+
+      // Load slide-1.adoc .. slide-10.adoc
+      const fetches = [];
+      for (let i = 1; i <= 3; i++) {
+        const path = `slides/slide-${i}.adoc`;
+        fetches.push(fetch(path).then(r => {
+          if (!r.ok) throw new Error(`Failed to load ${path}: ${r.status}`);
+          return r.text();
+        }).then(text => ({ index: i, text })));  
+      }
+
+      const results = await Promise.all(fetches);
+
+      // Convert with Asciidoctor and append as Reveal sections
+      const asciidoctor = Asciidoctor();
+      results.sort((a, b) => a.index - b.index).forEach(({ index, text }) => {
+        const html = asciidoctor.convert(text, { safe: 'safe' });
+        const section = document.createElement('section');
+        section.setAttribute('data-name', `slide-${index}`);
+        section.innerHTML = html;
+        slidesRoot.appendChild(section);
+      });
+    }
+
+    (async () => {
+      try {
+        const protocol = window.location.protocol;
+        if (protocol !== 'http:' && protocol !== 'https:') {
+          // Most browsers block fetch() on file:// due to CORS. Show a helpful message instead of failing.
+          const slidesRoot = document.getElementById('slides-root');
+          slidesRoot.innerHTML = `
+            <section>
+              <h2>Run a local server to view slides</h2>
+              <p>Fetching slides is blocked when opening this file directly from the filesystem.</p>
+              <p>Please serve this folder via HTTP. Examples:</p>
+              <pre><code>python3 -m http.server 8000\n# then open http://localhost:8000/</code></pre>
+              <pre><code>npx http-server -p 8000\n# then open http://localhost:8000/</code></pre>
+            </section>`;
+        } else {
+          await loadAsciiDocSlides();
+        }
+      } catch (e) {
+        console.error(e);
+        const slidesRoot = document.getElementById('slides-root');
+        let friendly = '';
+        if (e instanceof TypeError) {
+          friendly = 'This often happens due to a network error or CORS when files cannot be fetched.';
+        }
+        slidesRoot.innerHTML = `<section><h2>Error loading slides</h2><p>${friendly}</p><pre>${String(e)}</pre><p>Tip: Make sure you are serving the site over HTTP (e.g., python3 -m http.server 8000) and that the slides/ directory is present.</p></section>`;
+      } finally {
+        deck.initialize();
+      }
+    })();
+  </script>
+</body>
+</html>
