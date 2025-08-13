@@ -1,0 +1,39 @@
+# IntelliJ / JetBrains IDEs
+# Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Build output directories (common across JVM builds)
+/out/
+/build/
+/target/
+/bin/
+
+# Java / Kotlin compiled classes
+*.class
+
+# Logs
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Node / web tooling (if used locally)
+node_modules/
+dist/
+.cache/
+.next/
+
+# Coverage / reports
+coverage/
+*.coverage
+*.lcov
+
+# Archives / packaged artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz

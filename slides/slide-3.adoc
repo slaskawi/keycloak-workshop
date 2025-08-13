@@ -1,5 +1,0 @@
-= Hello Keycloak-3
-
-Asciidoc slide rendered via Asciidoctor.js.
-
-image::slides/images/hello-keycloak-3.svg[width=60%,alt="Hello Keycloak-3"]
